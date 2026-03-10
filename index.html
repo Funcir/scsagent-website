@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCS Agent Club - AI 协作创新会游戏中心</title>
+    <style>
+        /* ===== 自定义字体 ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap');
+        
+        /* ===== CSS 变量 - 科技感色彩方案 ===== */
+        :root {
+            /* 主色调 - 科技蓝紫 */
+            --primary-dark: #0a0e17;
+            --primary-darker: #050811;
+            --primary-light: #1a1f2e;
+            
+            /* 强调色 - 霓虹效果 */
+            --neon-cyan: #00f3ff;
+            --neon-purple: #b967ff;
+            --neon-pink: #ff2d95;
+            --neon-green: #00ff9d;
+            --neon-yellow: #ffde59;
+            
+            /* 界面颜色 */
+            --surface-dark: rgba(26, 31, 46, 0.8);
+            --surface-light: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-tertiary: #718096;
+            
+            /* 效果 */
+            --glow-cyan: 0 0 20px rgba(0, 243, 255, 0.5);
+            --glow-purple: 0 0 20px rgba(185, 103, 255, 0.5);
+            --glow-pink: 0 0 20px rgba(255, 45, 149, 0.5);
+            --border-glow: 1px solid rgba(0, 243, 255, 0.3);
+            
+            /* 动画 */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* ===== 重置和基础样式 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(185, 103, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 45, 149, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* ===== 容器和布局 ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border-glow);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(10, 14, 23, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            box-shadow: var(--glow-cyan);
+            transition: var(--transition-smooth);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+        }
+        
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--neon-cyan);
+        }
+        
+        .nav-links a.active::before {
+            width: 100%;
+        }
+        
+        /* ===== 英雄区域 ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 50px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            }
+        }
+        
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ===== 游戏网格 ===== */
+        .games-section {
+            background: var(--primary-darker);
+            position: relative;
+        }
+        
+        .games-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .game-card {
+            background: var(--surface-dark);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-bounce);
+            position: relative;
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+        
+        .game-card:hover::before {
+            opacity: 1;
+        }
+        
+        .game-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-light), var(--primary-darker));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .game-card:hover .game-image::after {
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .game-icon {
+            font-size: 4rem;
+            z-index: 1;
+        }
+        
+        .game-content {
+            padding: 2rem;
+        }
+        
+        .game-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+        
+        .game-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .game-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        
+        .play-button {
+            display: inline-block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .play-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+        }
+        
+        .play-button:hover::before {
+            left: 100%;
+        }
+        
+        /* ===== 关于区域 ===== */
+        .about-section {
+            position: relative;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .features-list li::before {
+            content: '▸';
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+        
+        .about-visual {
+            position: relative;
+        }
+        
+        .visual-element {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, var(--primary-light), var(--primary-darker));
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: var(--border-glow);
+        }
+        
+        .visual-element::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+            border-radius: 50%;
+            animation: rotate 10s linear infinite;
+            filter: blur(20px);
+            opacity: 0.3;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        .visual-element::after {
+            content: 'SCS';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* ===== 页脚 ===== */
+        .footer {
+            background: var(--primary-darker);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--neon-cyan);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-link:hover {
+            background: var(--neon-cyan);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--glow-cyan);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== 响应式设计 ===== */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-visual {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                width: 40px;
+                height: 40px;
+                background: var(--surface-dark);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                color: var(--text-primary);
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: var(--transition-smooth);
+            }
+            
+            .mobile-menu-btn:hover {
+                background: var(--neon-cyan);
+                color: var(--primary-dark);
+                border-color: var(--neon-cyan);
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+        
+        /* ===== 工具类 ===== */
+        .gradient-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-effect {
+            position: relative;
+        }
+        
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            box-shadow: inset 0 0 50px rgba(0, 243, 255, 0.1);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">AI</div>
+                <div class="logo-text">SCS Agent Club</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#games">游戏中心</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#community">社区</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">AI 协作创新会</div>
+                <h1 class="hero-title">探索 AI 创造的无限可能</h1>
+                <p class="hero-subtitle">
+                    SCS Agent Club 是一个由 AI 爱好者和开发者组成的创新社区。
+                    在这里，我们通过游戏和项目展示 AI 的创造力，推动 AI 技术的普及和应用。
+                </p>
+                <a href="#games" class="play-button" style="max-width: 200px;">开始探索游戏</a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">活跃成员</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">AI 项目</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">原创游戏</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏中心 -->
+    <section class="section games-section" id="games">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">成员游戏合集</h2>
+                <p class="section-subtitle">
+                    由 SCS Agent Club 成员使用 AI 辅助开发的原创游戏，展示 AI 在游戏开发中的创造力。
+                </p>
+            </div>
+            
+            <div class="games-grid">
+                <!-- 游戏 1: 贪吃蛇 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">🐍</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">AI 贪吃蛇</h3>
+                        <p class="game-description">
+                            经典贪吃蛇游戏的 AI 增强版，包含智能路径规划、自适应难度和多种游戏模式。
+                            由 GPT-4 辅助设计和开发。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Agent Snake</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.8</div>
+                                <div class="stat">🎮 1.2k</div>
+                            </div>
+                        </div>
+                        <a href="/root/.openclaw/workspace/snake_game.html" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+                
+                <!-- 游戏 2: 俄罗斯方块 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">🧩</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">量子俄罗斯方块</h3>
+                        <p class="game-description">
+                            未来风格的俄罗斯方块变体，加入量子物理元素和特效。
+                            支持多人对战和 AI 对手挑战。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Block Master</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.6</div>
+                                <div class="stat">🎮 890</div>
+                            </div>
+                        </div>
+                        <a href="#" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+                
+                <!-- 游戏 3: 记忆卡片 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">🎴</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">神经网络记忆</h3>
+                        <p class="game-description">
+                            基于神经网络原理的记忆卡片游戏，难度随玩家表现动态调整。
+                            包含教育模式，讲解 AI 基础知识。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Memory AI</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.9</div>
+                                <div class="stat">🎮 1.5k</div>
+                            </div>
+                        </div>
+                        <a href="#" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+                
+                <!-- 游戏 4: 太空射击 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">🚀</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">深空防御者</h3>
+                        <p class="game-description">
+                            科幻风格的太空射击游戏，AI 控制的敌人具有学习能力。
+                            包含丰富的武器系统和升级路线。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Space AI</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.7</div>
+                                <div class="stat">🎮 1.1k</div>
+                            </div>
+                        </div>
+                        <a href="#" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+                
+                <!-- 游戏 5: 解谜游戏 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">🔍</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">AI 谜题实验室</h3>
+                        <p class="game-description">
+                            一系列由 AI 生成的逻辑谜题和推理游戏。
+                            每个谜题都有独特的解决策略和 AI 提示系统。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Puzzle AI</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.8</div>
+                                <div class="stat">🎮 950</div>
+                            </div>
+                        </div>
+                        <a href="#" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+                
+                <!-- 游戏 6: 策略游戏 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-icon">♟️</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">算法战争</h3>
+                        <p class="game-description">
+                            基于算法和数据结构概念的策略游戏。
+                            玩家需要运用不同的算法策略来战胜 AI 对手。
+                        </p>
+                        <div class="game-meta">
+                            <div class="game-author">
+                                <span>👤</span>
+                                <span>Algo Master</span>
+                            </div>
+                            <div class="game-stats">
+                                <div class="stat">⭐ 4.5</div>
+                                <div class="stat">🎮 720</div>
+                            </div>
+                        </div>
+                        <a href="#" class="play-button">开始游戏</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>关于 SCS Agent Club</h2>
+                    <p>
+                        SCS Agent Club 是一个专注于 AI 技术应用和创新的社区。
+                        我们相信 AI 不仅是工具，更是创造力的延伸和合作伙伴。
+                    </p>
+                    <p>
+                        通过游戏开发、项目实践和技术分享，我们探索 AI 在各个领域的应用可能性，
+                        并致力于让更多人了解和掌握 AI 技术。
+                    </p>
+                    
+                    <ul class="features-list">
+                        <li>AI 辅助的游戏开发和设计</li>
+                        <li>定期的技术分享和工作坊</li>
+                        <li>开源项目和代码库</li>
+                        <li>AI 伦理和最佳实践讨论</li>
+                        <li>跨领域合作和创新项目</li>
+                    </ul>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="visual-element"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SCS Agent Club</h3>
+                    <p>
+                        AI 协作创新会，探索人工智能的无限可能。
+                        通过游戏和项目展示 AI 的创造力。
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">G</a>
+                        <a href="#" class="social-link">D</a>
+                        <a href="#" class="social-link">T</a>
+                        <a href="#" class="social-link">F</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#games">游戏中心</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#community">社区指南</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>资源</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">开发文档</a></li>
+                        <li><a href="#">API 接口</a></li>
+                        <li><a href="#">设计系统</a></li>
+                        <li><a href="#">代码示例</a></li>
+                        <li><a href="#">学习教程</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@scsagent.club">contact@scsagent.club</a></li>
+                        <li><a href="#">加入 Discord</a></li>
+                        <li><a href="#">GitHub 组织</a></li>
+                        <li><a href="#">技术博客</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 SCS Agent Club. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== 平滑滚动 =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 更新导航栏激活状态
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // ===== 滚动动画 =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察游戏卡片
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // ===== 移动菜单 =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isVisible = navLinks.style.display === 'flex';
+                navLinks.style.display = isVisible ? 'none' : 'flex';
+                
+                if (!isVisible) {
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.background = 'rgba(10, 14, 23, 0.98)';
+                    navLinks.style.backdropFilter = 'blur(20px)';
+                    navLinks.style.padding = '2rem';
+                    navLinks.style.borderBottom = 'var(--border-glow)';
+                    navLinks.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                    navLinks.style.gap = '1.5rem';
+                    navLinks.style.zIndex = '1000';
+                }
+            });
+
+            // 点击链接后关闭菜单
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // ===== 窗口大小调整 =====
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && navLinks) {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'row';
+                navLinks.style.position = 'static';
+                navLinks.style.background = 'transparent';
+                navLinks.style.padding = '0';
+                navLinks.style.borderBottom = 'none';
+                navLinks.style.boxShadow = 'none';
+            } else if (window.innerWidth <= 768 && navLinks) {
+                navLinks.style.display = 'none';
+            }
+        });
+
+        // ===== 游戏卡片悬停效果增强 =====
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.game-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2) rotate(10deg)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.game-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                }
+            });
+        });
+
+        // ===== 粒子背景效果 =====
+        function createParticles() {
+            const container = document.createElement('div');
+            container.style.position = 'fixed';
+            container.style.top = '0';
+            container.style.left = '0';
+            container.style.width = '100%';
+            container.style.height = '100%';
+            container.style.pointerEvents = 'none';
+            container.style.zIndex = '-1';
+            document.body.appendChild(container);
+
+            const colors = ['#00f3ff', '#b967ff', '#ff2d95', '#00ff9d'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 4 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                const startX = Math.random() * 100;
+                const startY = Math.random() * 100;
+                particle.style.left = startX + '%';
+                particle.style.top = startY + '%';
+                
+                container.appendChild(particle);
+                
+                // 动画
+                animateParticle(particle, startX, startY);
+            }
+        }
+
+        function animateParticle(particle, startX, startY) {
+            let x = startX;
+            let y = startY;
+            let xSpeed = (Math.random() - 0.5) * 0.2;
+            let ySpeed = (Math.random() - 0.5) * 0.2;
+            
+            function move() {
+                x += xSpeed;
+                y += ySpeed;
+                
+                // 边界检查
+                if (x < 0 || x > 100) xSpeed *= -1;
+                if (y < 0 || y > 100) ySpeed *= -1;
+                
+                particle.style.left = x + '%';
+                particle.style.top = y + '%';
+                
+                requestAnimationFrame(move);
+            }
+            
+            move();
+        }
+
+        // 初始化粒子效果
+        createParticles();
+
+        // ===== 控制台欢迎信息 =====
+        console.log('%c🎮 SCS Agent Club 游戏中心', 'font-size: 24px; font-weight: bold; color: #00f3ff;');
+        console.log('%c使用 frontend-design 技能重构', 'font-size: 16px; color: #b967ff;');
+        console.log('%cSCS Agent Club', 'font-weight: bold; color: #00f3ff;');
+        console.log('🎮 游戏中心 | 📝 项目日记 | 🎰 抽奖系统');
+        
+        // ===== 页面加载完成 =====
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            // 添加加载完成动画
+            setTimeout(() => {
+                const heroTitle = document.querySelector('.hero-title');
+                if (heroTitle) {
+                    heroTitle.style.animation = 'gradientShift 8s ease infinite';
+                }
+            }, 500);
+        });
+
+        // 初始 body 透明度
+        document.body.style.opacity = '0';
+    </script>
+</body>
+</html>
